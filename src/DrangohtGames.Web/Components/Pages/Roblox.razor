@@ -13,40 +13,58 @@
 <p class="page-intro">@T["Roblox.Intro"]</p>
 
 @* Les jeux Roblox ne sont pas sur itch.io : ils échappent au catalogue et vivent ici,
-   en dur, tant qu'il n'y en a qu'un. *@
-<article class="hero">
-    <div class="hero__art">
-        <img src="@ShowcaseImage" alt="" fetchpriority="high" decoding="async" />
-    </div>
-    <div class="hero__body">
-        <p class="hero__eyebrow">@T["Roblox.Eyebrow"]</p>
-        <h2 class="hero__title">Steal a Candy Critter</h2>
-        <p class="hero__tagline">@T["Roblox.CandyCritter.Tagline"]</p>
-        <div class="hero__actions">
-            <a class="button button--primary" href="@CandyCritterUrl"
-               rel="noopener noreferrer external" target="_blank">
-                @T["Roblox.PlayOnRoblox"]
-            </a>
-        </div>
-    </div>
-</article>
+   en dur. Trois jeux ne justifient toujours ni fichier de données ni modèle. *@
+@foreach (var game in Games)
+{
+    var isFirst = game == Games[0];
+    <section>
+        <article class="hero">
+            <div class="hero__art">
+                <img src="@Assets[game.Image]" alt="" decoding="async"
+                     fetchpriority="@(isFirst ? "high" : "auto")"
+                     loading="@(isFirst ? "eager" : "lazy")" />
+            </div>
+            <div class="hero__body">
+                <p class="hero__eyebrow">@T["Roblox.Eyebrow"]</p>
+                <h2 class="hero__title">@game.Name</h2>
+                <p class="hero__tagline">@T[$"Roblox.{game.ResourceKey}.Tagline"]</p>
+                <div class="hero__actions">
+                    <a class="button button--primary" href="@game.Url"
+                       rel="noopener noreferrer external" target="_blank">
+                        @T["Roblox.PlayOnRoblox"]
+                    </a>
+                </div>
+            </div>
+        </article>
 
-<section class="prose">
-    <h2>@T["Game.About"]</h2>
-    @foreach (var paragraph in T["Roblox.CandyCritter.Description"].Value.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
-    {
-        <p>@paragraph</p>
-    }
-</section>
+        <div class="prose">
+            @foreach (var paragraph in T[$"Roblox.{game.ResourceKey}.Description"].Value.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            {
+                <p>@paragraph</p>
+            }
+        </div>
+    </section>
+}
 
 @code {
-    private const string CandyCritterUrl = "https://www.roblox.com/games/98446348259897/Steal-a-Candy-Critter";
+    private sealed record RobloxGame(string Name, string ResourceKey, string Url, string Image);
 
-    private string ShowcaseImage => Assets["images/roblox/steal-a-candy-critter.jpg"];
+    private static readonly RobloxGame[] Games =
+    [
+        new("Steal a Candy Critter", "CandyCritter",
+            "https://www.roblox.com/games/98446348259897/Steal-a-Candy-Critter",
+            "images/roblox/steal-a-candy-critter.jpg"),
+        new("Eat the Giant Cake", "GiantCake",
+            "https://www.roblox.com/games/137549124837166/Eat-the-Giant-Cake",
+            "images/roblox/eat-the-giant-cake.jpg"),
+        new("Candy Critter Factory", "CandyFactory",
+            "https://www.roblox.com/games/113600094683495/Candy-Critter-Factory",
+            "images/roblox/candy-critter-factory.jpg"),
+    ];
 
     /// <summary>
     /// Adresse absolue de l'illustration pour l'aperçu de partage, résolue depuis la racine
     /// du site : la base de la page porte un préfixe de langue que l'image n'a pas.
     /// </summary>
-    private Uri ShowcaseImageUrl => new(CulturePath.SiteRootOf(new Uri(Navigation.BaseUri)), ShowcaseImage);
+    private Uri ShowcaseImageUrl => new(CulturePath.SiteRootOf(new Uri(Navigation.BaseUri)), Assets[Games[0].Image]);
 }

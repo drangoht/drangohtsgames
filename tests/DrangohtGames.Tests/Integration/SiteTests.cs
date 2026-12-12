@@ -183,6 +183,17 @@ public sealed class SiteTests : IClassFixture<SiteFactoryFixture>
         html.ShouldContain("https://www.roblox.com/games/98446348259897/Steal-a-Candy-Critter");
     }
 
+    [Theory]
+    [InlineData("Eat the Giant Cake", "https://www.roblox.com/games/137549124837166/Eat-the-Giant-Cake")]
+    [InlineData("Candy Critter Factory", "https://www.roblox.com/games/113600094683495/Candy-Critter-Factory")]
+    public async Task Roblox_PresenteAussiLesAutresJeux(string nom, string page)
+    {
+        var html = await CreateClient().GetStringAsync("/fr/roblox", CancellationToken.None);
+
+        html.ShouldContain(nom);
+        html.ShouldContain(page);
+    }
+
     [Fact]
     public async Task Navigation_MeneALaRubriqueRoblox()
     {

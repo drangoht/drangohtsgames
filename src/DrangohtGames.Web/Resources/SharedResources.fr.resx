@@ -209,6 +209,22 @@
   <data name="Roblox.PlayOnRoblox" xml:space="preserve">
     <value>Jouer sur Roblox</value>
   </data>
+  <data name="Roblox.GiantCake.Tagline" xml:space="preserve">
+    <value>Une pâtisserie géante, une clé dorée cachée à l'intérieur : mangez-la ensemble, bouchée après bouchée, et soyez celui qui trouve la clé.</value>
+  </data>
+  <data name="Roblox.GiantCake.Description" xml:space="preserve">
+    <value>Au milieu du serveur se dresse une pâtisserie gigantesque. Maintenez le bouton pour manger : chaque outil creuse le gâteau à sa façon, et la clé dorée attend quelque part à l'intérieur. Celui qui la croque remporte un gros tas de sucre, partagé avec tous ceux qui ont aidé.
+Seize pâtisseries se succèdent, du gâteau d'anniversaire à la tour de macarons, en passant par le gratte-ciel de gaufres, l'arc-en-ciel géant à sept étages et la bûche de Noël. On peut les escalader par des fils de caramel, des rampes de glaçage et des escaliers creusés dedans.
+Le sucre achète de meilleurs outils, de la fourchette à l'excavatrice à sucre, et les bombes de sucre, la ruée sucrée ou le renifleur de clé aident à creuser plus vite. Le jeu se joue en français ou en anglais.</value>
+  </data>
+  <data name="Roblox.CandyFactory.Tagline" xml:space="preserve">
+    <value>Construisez une usine à bonbons sur votre île volante, que vos créatures en bonbon font tourner.</value>
+  </data>
+  <data name="Roblox.CandyFactory.Description" xml:space="preserve">
+    <value>Dans l'univers de Steal a Candy Critter, chaque joueur reçoit sa propre île flottante. Posez des machines, tracez des tapis roulants à la souris ou au doigt, choisissez les recettes : sucre, sirops, sucettes et gelées de fruits sortent de la chaîne et partent à la vente.
+Livrez les commandes au quai, montez de niveau pour débloquer de nouveaux bâtiments et agrandir votre terrain, puis améliorez vos machines pour faire tourner une usine toujours plus grande.
+Le jeu est encore en phase de test : il s'enrichit au fil des mises à jour.</value>
+  </data>
   <data name="Roblox.CandyCritter.Tagline" xml:space="preserve">
     <value>Collectionnez des créatures en bonbon, protégez votre base et volez les plus rares aux autres joueurs.</value>
   </data>

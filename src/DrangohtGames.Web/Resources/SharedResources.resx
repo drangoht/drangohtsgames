@@ -209,6 +209,22 @@
   <data name="Roblox.PlayOnRoblox" xml:space="preserve">
     <value>Play on Roblox</value>
   </data>
+  <data name="Roblox.GiantCake.Tagline" xml:space="preserve">
+    <value>A giant pastry with a Golden Key hidden inside: eat it together, bite by bite, and be the one who finds the key.</value>
+  </data>
+  <data name="Roblox.GiantCake.Description" xml:space="preserve">
+    <value>A gigantic pastry stands in the middle of the server. Hold the button to eat: every tool digs into the cake in its own way, and the Golden Key waits somewhere inside. Whoever bites it wins a big pile of sugar, shared with everyone who helped.
+Sixteen pastries follow one another, from the Birthday Cake to the Macaron Tower, the Waffle Skyscraper, the seven-tier Giant Rainbow Cake and the Christmas Yule Log. You can climb them on caramel threads, icing ramps and staircases carved inside.
+Sugar buys better tools, from the Fork to the Sugar Excavator, and Sugar Bombs, Sugar Rush and the Key Sniffer help you dig faster. The game plays in English or French.</value>
+  </data>
+  <data name="Roblox.CandyFactory.Tagline" xml:space="preserve">
+    <value>Build a candy factory on your own floating island, run by your Candy Critters.</value>
+  </data>
+  <data name="Roblox.CandyFactory.Description" xml:space="preserve">
+    <value>Set in the world of Steal a Candy Critter, every player gets a floating island of their own. Place machines, draw conveyor belts with the mouse or a finger, pick the recipes: sugar, syrups, lollipops and jelly fruits roll off the line and go on sale.
+Deliver orders at the dock, level up to unlock new buildings and more land, then upgrade your machines to run an ever bigger factory.
+The game is still in testing and grows with every update.</value>
+  </data>
   <data name="Roblox.CandyCritter.Tagline" xml:space="preserve">
     <value>Collect candy critters, guard your base, and steal the rarest ones from the other players.</value>
   </data>
