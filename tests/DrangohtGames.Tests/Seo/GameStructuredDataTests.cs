@@ -15,12 +15,12 @@ public sealed class GameStructuredDataTests
     {
         var jeu = new GameBuilder().WithSlug("x-moon").WithTitle("X-Moon").Build();
 
-        var document = JsonDocument.Parse(GameStructuredData.ToJsonLd(jeu, GameUrl, null));
+        var racine = JsonElement.Parse(GameStructuredData.ToJsonLd(jeu, GameUrl, null));
 
-        document.RootElement.GetProperty("@context").GetString().ShouldBe("https://schema.org");
-        document.RootElement.GetProperty("@type").GetString().ShouldBe("VideoGame");
-        document.RootElement.GetProperty("name").GetString().ShouldBe("X-Moon");
-        document.RootElement.GetProperty("url").GetString().ShouldBe(GameUrl.ToString());
+        racine.GetProperty("@context").GetString().ShouldBe("https://schema.org");
+        racine.GetProperty("@type").GetString().ShouldBe("VideoGame");
+        racine.GetProperty("name").GetString().ShouldBe("X-Moon");
+        racine.GetProperty("url").GetString().ShouldBe(GameUrl.ToString());
     }
 
     [Fact]
@@ -28,8 +28,8 @@ public sealed class GameStructuredDataTests
     {
         var jeu = new GameBuilder().WithPrice(Price.FromCents(499, "EUR")).Build();
 
-        var offre = JsonDocument.Parse(GameStructuredData.ToJsonLd(jeu, GameUrl, null))
-            .RootElement.GetProperty("offers");
+        var offre = JsonElement.Parse(GameStructuredData.ToJsonLd(jeu, GameUrl, null))
+            .GetProperty("offers");
 
         // Le prix schema.org s'écrit en unité principale, avec un point décimal, quelle que
         // soit la culture du visiteur.
@@ -43,8 +43,8 @@ public sealed class GameStructuredDataTests
     {
         var jeu = new GameBuilder().WithPrice(Price.FromCents(0, "USD")).Build();
 
-        var offre = JsonDocument.Parse(GameStructuredData.ToJsonLd(jeu, GameUrl, null))
-            .RootElement.GetProperty("offers");
+        var offre = JsonElement.Parse(GameStructuredData.ToJsonLd(jeu, GameUrl, null))
+            .GetProperty("offers");
 
         offre.GetProperty("price").GetString().ShouldBe("0.00");
     }
@@ -58,7 +58,7 @@ public sealed class GameStructuredDataTests
             .WithPublishedAt(new DateTimeOffset(2024, 3, 17, 22, 10, 0, TimeSpan.FromHours(2)))
             .Build();
 
-        var racine = JsonDocument.Parse(GameStructuredData.ToJsonLd(jeu, GameUrl, null)).RootElement;
+        var racine = JsonElement.Parse(GameStructuredData.ToJsonLd(jeu, GameUrl, null));
 
         racine.GetProperty("image").GetString().ShouldBe("https://img.itch.zone/shot.png");
         racine.GetProperty("datePublished").GetString().ShouldBe("2024-03-17");
@@ -72,7 +72,7 @@ public sealed class GameStructuredDataTests
     {
         var jeu = new GameBuilder().WithPublishedAt(null).WithPlatforms(GamePlatforms.None).Build();
 
-        var racine = JsonDocument.Parse(GameStructuredData.ToJsonLd(jeu, GameUrl, null)).RootElement;
+        var racine = JsonElement.Parse(GameStructuredData.ToJsonLd(jeu, GameUrl, null));
 
         // Une propriété schema.org vide vaut moins qu'une propriété absente : elle décrit
         // le jeu comme dépourvu de ce qu'on n'a simplement pas su renseigner.
@@ -90,7 +90,7 @@ public sealed class GameStructuredDataTests
         var json = GameStructuredData.ToJsonLd(jeu, GameUrl, null);
 
         json.ShouldNotContain("</script>", Case.Insensitive);
-        JsonDocument.Parse(json).RootElement.GetProperty("name").GetString()
+        JsonElement.Parse(json).GetProperty("name").GetString()
             .ShouldBe("X-Moon</script><script>alert(1)</script>");
     }
 
@@ -99,8 +99,8 @@ public sealed class GameStructuredDataTests
     {
         var jeu = new GameBuilder().Build();
 
-        var racine = JsonDocument.Parse(
-            GameStructuredData.ToJsonLd(jeu, GameUrl, "Un shoot spatial en tour par tour.")).RootElement;
+        var racine = JsonElement.Parse(
+            GameStructuredData.ToJsonLd(jeu, GameUrl, "Un shoot spatial en tour par tour."));
 
         racine.GetProperty("description").GetString().ShouldBe("Un shoot spatial en tour par tour.");
     }
@@ -108,8 +108,8 @@ public sealed class GameStructuredDataTests
     [Fact]
     public void ToJsonLd_QuandLaDescriptionManque_OmetLaPropriete()
     {
-        var racine = JsonDocument.Parse(
-            GameStructuredData.ToJsonLd(new GameBuilder().Build(), GameUrl, "   ")).RootElement;
+        var racine = JsonElement.Parse(
+            GameStructuredData.ToJsonLd(new GameBuilder().Build(), GameUrl, "   "));
 
         racine.TryGetProperty("description", out _).ShouldBeFalse();
     }
