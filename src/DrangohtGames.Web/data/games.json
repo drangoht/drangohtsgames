@@ -46,6 +46,24 @@
       ]
     },
 
+    "fenrirs-fury": {
+      "tags": ["Idle", "Clicker", "Incremental"],
+      "engine": "Unity",
+      "tagline": {
+        "fr": "Une saga viking incrémentale, à coups de hache lancée."
+      },
+      "description": {
+        "en": "Throw your axe, and watch the speed run away with you. Fenrir's Fury is an idle game in woodcut style: a Viking warrior hurls a rune-carved axe at the beasts of Myrkvidr, then spectral axes, faster and faster.\nClick the enemy to strike, buy upgrades with the gold, unleash the Rage, beat a boss every ten stages. Past stage 50, ascend to Valhalla: trade the run for runes and engrave them on the rune stone, Fenrir's face and Thor's, rank after rank, without end. Progress continues while you are away.\nPlayed with the mouse or a finger, in English or in French.",
+        "fr": "Lancez votre hache, et regardez la vitesse s'emballer. Fenrir's Fury est un jeu idle au style gravure sur bois : un guerrier viking projette une hache gravée de runes sur les bêtes de Myrkvidr, puis des haches spectrales, toujours plus vite.\nCliquez sur l'ennemi pour frapper, achetez des améliorations avec l'or, déchaînez la Rage, battez un boss tous les dix niveaux. Passé le niveau 50, montez au Valhalla : échangez la partie contre des runes et gravez-les sur la pierre runique, face de Fenrir et face de Thor, rang après rang, sans fin. La progression continue pendant votre absence.\nSe joue à la souris ou au doigt, en français ou en anglais."
+      },
+      "screenshots": [
+        { "url": "https://img.itch.zone/aW1hZ2UvNTY5MjA5My8zNDQwNTc5MS5qcGc=/original/G2qnAi.jpg" },
+        { "url": "https://img.itch.zone/aW1hZ2UvNTY5MjA5My8zNDQwNTc5Mi5qcGc=/original/Ym4xI2.jpg" },
+        { "url": "https://img.itch.zone/aW1hZ2UvNTY5MjA5My8zNDQwNTc5My5qcGc=/original/HTwjE1.jpg" },
+        { "url": "https://img.itch.zone/aW1hZ2UvNTY5MjA5My8zNDQwNTc5MC5qcGc=/original/cGOd72.jpg" }
+      ]
+    },
+
     "snake-snack": {
       "tags": ["Arcade", "Retro"],
       "engine": "Unity",
